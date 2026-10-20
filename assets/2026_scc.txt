@@ -1,0 +1,8 @@
+@misc{shafi2026scc,
+  title         = {Severity-Channel Conditioning: An Injection-Level Study for Consumer-Device Deblurring},
+  author        = {Shafi, Abdullah Al and Alam, Kazi Saeed and Suma, Sumaiya Rahim and Hossain, Sk Imran},
+  year          = {2026},
+  eprint        = {2610.24599},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV}
+}

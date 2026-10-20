@@ -7,10 +7,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-	<link rel="stylesheet" href="style.css?v=42c52bf3">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap">
+	<link rel="stylesheet" href="style.css?v=20261020">
 	<link rel="icon" type="image/png" href="assets/img/favicon.png">
 	<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+	<meta name="theme-color" content="#f2f4f9" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
 	<title>Abdullah Al Shafi, KUET</title>
 
 	<meta name="description" content="Abdullah Al Shafi is a computer vision researcher and KUET graduate, working on diffusion model compression, image restoration benchmarks and medical image analysis.">
@@ -24,7 +26,9 @@
 	<link rel="me" href="https://orcid.org/0009-0005-5114-6354">
 
 	<script>
-		// applied before first paint so the page never flashes the wrong theme
+		// applied before first paint so the page never flashes the wrong theme,
+		// and so script-only controls (the topic filter) reserve their space at once
+		document.documentElement.className += " js";
 		try {
 			var saved = localStorage.getItem("theme");
 			if (saved) document.documentElement.dataset.theme = saved;
@@ -33,8 +37,12 @@
 </head>
 
 <body>
+	<a class="skip" href="#main">Skip to content</a>
+
+	<main id="main">
+
 	<header class="hero" id="top">
-		<img id="profile_pic" src="assets/img/profile.jpg" alt="Abdullah Al Shafi">
+		<img id="profile_pic" src="assets/img/profile.jpg" alt="Abdullah Al Shafi" width="168" height="168">
 		<div>
 			<h1>Abdullah Al Shafi</h1>
 			<p class="tagline">Computer Vision &middot; Generative Models &middot; Medical Image Analysis</p>
@@ -84,9 +92,21 @@
 	</p>
 	</div>
 
-	<h2 id="news">News</h2>
+	<section id="news">
+	<p class="eyebrow">01 &middot; News</p>
+	<h2>News</h2>
 
 	<table>
+
+	<tr>
+		<th>Oct 2026</th>
+		<td>DASH accepted at WACV 2027</td>
+	</tr>
+
+	<tr>
+		<th>Oct 2026</th>
+		<td>preprints out: Severity-Channel Conditioning and a frame-timing audit of 240&nbsp;fps phone video</td>
+	</tr>
 
 	<tr>
 		<th>Sep 2026</th>
@@ -108,131 +128,29 @@
 		<td>guidance-aware quantization paper accepted as an oral at IEEE HPEC</td>
 	</tr>
 
-	<tr>
-		<th>Jun 2026</th>
-		<td>GoRent published in SoftwareX; preprints out for DASH and BTI-Net</td>
-	</tr>
-
-	<tr>
-		<th>May 2026</th>
-		<td>released iPhoneBlur: 7,400 stratified blur&ndash;sharp pairs, with fine-tuned weights</td>
-	</tr>
-
 	</table>
+	</section>
 
-	<h2 id="publications">Publications</h2>
+	<section id="publications">
+	<p class="eyebrow">02 &middot; Publications</p>
+	<h2>Publications</h2>
 
-	<ul class="pub_list">
-
-	<li>
-		<video data-start="1.933" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/gamp_poster.jpg"
-		       aria-label="GAMP teaser: the calibration pipeline, the gap-fidelity and quality-per-bit tables, and the branch-drift trap">
-			<source src="assets/videos/gamp.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/gamp_poster.jpg" alt="Guidance-aware quantization teaser figure">
-		</video>
-		<div class="pub_text">
-			<b>Closing the Null Space: Guidance-Aware Quantization for Classifier-Free Diffusion</b><br>
-			<u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma<br>
-			<i>IEEE HPEC 2026</i> <span class="oral-badge">Oral</span><br>
-
-			<a href="https://arxiv.org/abs/2607.08241" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/GAMP_Guidance-Aware-Mixed-Precision" target="_blank">github</a>
-		</div>
-	</li>
-
-	<li>
-		<video data-start="1.733" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/dscbam_poster.jpg"
-		       aria-label="DSCBAM-Net teaser: the network architecture, the ablation and benchmark tables, and Grad-CAM maps">
-			<source src="assets/videos/dscbam.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/dscbam_poster.jpg" alt="DSCBAM-Net architecture figure">
-		</video>
-		<div class="pub_text">
-			<b>DSCBAM-Net: A Lightweight Neural Network with Grouped Depthwise-Separable CBAM for Automated Brain Tumor Classification</b><br>
-			<u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma, Sk. Md. Masudul Ahsan<br>
-			<i>EICT 2025</i><br>
-
-			<a href="https://ieeexplore.ieee.org/document/11355571" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/DSCBAM-Net-Depthwise-Separable-Brain-Tumor-Classification" target="_blank">github</a>
-		</div>
-	</li>
-
-	<li>
-		<video data-start="2.767" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/lfmau_poster.jpg"
-		       aria-label="LFMAU-Net teaser: the attention U-Net architecture, the ablation and BUSI comparison tables, and qualitative segmentation results">
-			<source src="assets/videos/lfmau.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/lfmau_poster.jpg" alt="LFMAU-Net segmentation results figure">
-		</video>
-		<div class="pub_text">
-			<b>LFMAU-Net: Multi Attention U-Net with Adaptive Lesion Focal Loss for Breast Ultrasound Segmentation</b><br>
-			Md Kawsar Mahmud Khan Zunayed, <u>Abdullah Al Shafi</u>, Soumit Kumar Kundu, Safin Ahmmed<br>
-			<i>ICCIT 2025</i><br>
-
-			<a href="https://ieeexplore.ieee.org/document/11491744/" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/LFMAU-Net_with_Adaptive_Lesion_Focal_Loss_for_BUS_Segmentation" target="_blank">github</a>
-		</div>
-	</li>
-
-	<li>
-		<video data-start="5.267" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/bangla_poster.jpg"
-		       aria-label="Bangla emotion teaser: the teacher-student loop, the ablation and label-efficiency tables, and the GAN-BERT alternative">
-			<source src="assets/videos/bangla.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/bangla_poster.jpg" alt="Bangla emotion classification teaser figure">
-		</video>
-		<div class="pub_text">
-			<b>Semi-Supervised Context-Aware Emotion Classification for Noisy Bangla Text Using Advanced Learning Strategies</b><br>
-			<u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma<br>
-			<i>WIECON-ECE 2025</i><br>
-
-			<a href="https://ieeexplore.ieee.org/document/11525915/" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/Semi-Supervised-Context-Aware-Bangla-Emotion-Classification" target="_blank">github</a>
-		</div>
-	</li>
-
-	<li>
-		<video data-start="17.367" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/onehealth_poster.jpg"
-		       aria-label="OneHealth+ teaser: the verification-first request lifecycle, the clinician review interface, and fail-safe handling of non-MRI input">
-			<source src="assets/videos/onehealth.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/onehealth_poster.jpg" alt="OneHealth+ request lifecycle figure">
-		</video>
-		<div class="pub_text">
-			<b>OneHealth+: An Open-Source Clinical Platform for Explainable, Clinician-in-the-Loop Brain Tumor MRI Classification</b><br>
-			<u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma<br>
-			<i>SoftwareX 2026</i><br>
-
-			<a href="https://www.sciencedirect.com/science/article/pii/S2352711026005546" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/OneHealthPlus" target="_blank">github</a>
-		</div>
-	</li>
-
-	<li>
-		<video data-start="1.733" class="pub_thumb" muted loop playsinline preload="none"
-		       poster="assets/posters/gorent_poster.jpg"
-		       aria-label="GoRent teaser: the three-tier architecture, the scoring weights and risk bands, and the chat interface">
-			<source src="assets/videos/gorent.mp4" type="video/mp4">
-			<img class="pub_thumb" src="assets/posters/gorent_poster.jpg" alt="GoRent teaser figure">
-		</video>
-		<div class="pub_text">
-			<b>GoRent: Open-Source Software for Transparent Rule-Based Rental Risk Assessment and Intervention Support</b><br>
-			Sumaiya Rahim Suma, <u>Abdullah Al Shafi</u><br>
-			<i>SoftwareX 2026</i><br>
-
-			<a href="https://www.sciencedirect.com/science/article/pii/S2352711026002876" target="_blank">paper</a>
-			| <a href="https://github.com/suma-iya/GoRent" target="_blank">github</a>
-		</div>
-	</li>
-
-	</ul>
-
-	<h2 id="preprints">Preprints</h2>
+	<!-- topics: generative restoration medical benchmarks software language.
+	     The bar filters Publications and Preprints together. -->
+	<div class="chips" role="group" aria-label="Filter publications and preprints by topic">
+		<span class="chips_label">Topic</span>
+		<button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+		<button type="button" class="chip" data-filter="generative" aria-pressed="false">Generative</button>
+		<button type="button" class="chip" data-filter="restoration" aria-pressed="false">Restoration</button>
+		<button type="button" class="chip" data-filter="medical" aria-pressed="false">Medical imaging</button>
+		<button type="button" class="chip" data-filter="benchmarks" aria-pressed="false">Benchmarks</button>
+		<button type="button" class="chip" data-filter="software" aria-pressed="false">Software</button>
+		<button type="button" class="chip" data-filter="language" aria-pressed="false">Language</button>
+	</div>
 
 	<ul class="pub_list">
 
-	<li>
+	<li data-topic="generative">
 		<video data-start="4.4" class="pub_thumb" muted loop playsinline preload="none"
 		       poster="assets/posters/dash_poster.jpg"
 		       aria-label="DASH teaser: an annotated walk through the architecture, then teacher and student sample grids">
@@ -240,16 +158,146 @@
 			<img class="pub_thumb" src="assets/posters/dash_poster.jpg" alt="DASH distillation teaser figure">
 		</video>
 		<div class="pub_text">
-			<b>DASH: Dual-Branch Score Distillation for Guidance-Calibrated Compact Diffusion Models</b><br>
-			<u>Abdullah Al Shafi</u>, Kazi Saeed Alam, Sk Imran Hossain, Engelbert Mephu Nguifo<br>
-			<i>arXiv 2026</i><br>
-
-			<a href="https://arxiv.org/abs/2606.00798" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/DASH_Dual-Branch-Score-Distillation" target="_blank">github</a>
+			<b>DASH: Dual-Branch Score Distillation for Guidance-Calibrated Compact Diffusion Models</b>
+			<span class="tldr">Supervising the conditional and unconditional branches separately lets a more than 5&times; compressed student stay within four FID points of its teacher and recover at least 89% of its guidance gap.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Kazi Saeed Alam, Sk Imran Hossain, Engelbert Mephu Nguifo</span>
+			<span class="venue"><i class="hon">WACV 2027</i></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2606.00798" target="_blank" rel="noopener">paper</a>
+				<a class="proj" href="https://c-loud-nine.github.io/DASH_Website/" target="_blank" rel="noopener">project</a>
+				<a href="https://github.com/C-loud-Nine/DASH_Dual-Branch-Score-Distillation" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_dash.txt">cite</a>
+			</span>
 		</div>
 	</li>
 
-	<li>
+	<li data-topic="generative">
+		<video data-start="1.933" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/gamp_poster.jpg"
+		       aria-label="GAMP teaser: the calibration pipeline, the gap-fidelity and quality-per-bit tables, and the branch-drift trap">
+			<source src="assets/videos/gamp.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/gamp_poster.jpg" alt="Guidance-aware quantization teaser figure">
+		</video>
+		<div class="pub_text">
+			<b>Closing the Null Space: Guidance-Aware Quantization for Classifier-Free Diffusion</b>
+			<span class="tldr">Calibrating quantization on the guided prediction closes an exact null space in which the unconditional branch can drift while gap-fidelity diagnostics still look perfect.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma</span>
+			<span class="venue"><i>IEEE HPEC 2026</i> <span class="oral-badge">Oral</span></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2607.08241" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/GAMP_Guidance-Aware-Mixed-Precision" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_gamp.txt">cite</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="medical">
+		<video data-start="1.733" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/dscbam_poster.jpg"
+		       aria-label="DSCBAM-Net teaser: the network architecture, the ablation and benchmark tables, and Grad-CAM maps">
+			<source src="assets/videos/dscbam.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/dscbam_poster.jpg" alt="DSCBAM-Net architecture figure">
+		</video>
+		<div class="pub_text">
+			<b>DSCBAM-Net: A Lightweight Neural Network with Grouped Depthwise-Separable CBAM for Automated Brain Tumor Classification</b>
+			<span class="tldr">Grouped channel attention and factorised depthwise spatial attention give a lightweight CNN 97.43% and 95.96% accuracy on two brain MRI tumor datasets.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma, Sk. Md. Masudul Ahsan</span>
+			<span class="venue"><i>EICT 2025</i></span>
+			<span class="pub_links">
+				<a href="https://ieeexplore.ieee.org/document/11355571" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/DSCBAM-Net-Depthwise-Separable-Brain-Tumor-Classification" target="_blank" rel="noopener">github</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="medical">
+		<video data-start="2.767" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/lfmau_poster.jpg"
+		       aria-label="LFMAU-Net teaser: the attention U-Net architecture, the ablation and BUSI comparison tables, and qualitative segmentation results">
+			<source src="assets/videos/lfmau.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/lfmau_poster.jpg" alt="LFMAU-Net segmentation results figure">
+		</video>
+		<div class="pub_text">
+			<b>LFMAU-Net: Multi Attention U-Net with Adaptive Lesion Focal Loss for Breast Ultrasound Segmentation</b>
+			<span class="tldr">Attention-refined skip connections, attention gates and a loss that emphasises small lesions reach 82.25% Dice on BUSI.</span>
+			<span class="authors">Md Kawsar Mahmud Khan Zunayed, <u>Abdullah Al Shafi</u>, Soumit Kumar Kundu, Safin Ahmmed</span>
+			<span class="venue"><i>ICCIT 2025</i></span>
+			<span class="pub_links">
+				<a href="https://ieeexplore.ieee.org/document/11491744/" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/LFMAU-Net_with_Adaptive_Lesion_Focal_Loss_for_BUS_Segmentation" target="_blank" rel="noopener">github</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="language">
+		<video data-start="5.267" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/bangla_poster.jpg"
+		       aria-label="Bangla emotion teaser: the teacher-student loop, the ablation and label-efficiency tables, and the GAN-BERT alternative">
+			<source src="assets/videos/bangla.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/bangla_poster.jpg" alt="Bangla emotion classification teaser figure">
+		</video>
+		<div class="pub_text">
+			<b>Semi-Supervised Context-Aware Emotion Classification for Noisy Bangla Text Using Advanced Learning Strategies</b>
+			<span class="tldr">Calibrated pseudo-labelling and GAN-BERT both draw on unlabeled comments, reaching weighted F1 of 66.2% and 66.8% on noisy Bangla social media text.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma</span>
+			<span class="venue"><i>WIECON-ECE 2025</i></span>
+			<span class="pub_links">
+				<a href="https://ieeexplore.ieee.org/document/11525915/" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/Semi-Supervised-Context-Aware-Bangla-Emotion-Classification" target="_blank" rel="noopener">github</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="software medical">
+		<video data-start="17.367" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/onehealth_poster.jpg"
+		       aria-label="OneHealth+ teaser: the verification-first request lifecycle, the clinician review interface, and fail-safe handling of non-MRI input">
+			<source src="assets/videos/onehealth.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/onehealth_poster.jpg" alt="OneHealth+ request lifecycle figure">
+		</video>
+		<div class="pub_text">
+			<b>OneHealth+: An Open-Source Clinical Platform for Explainable, Clinician-in-the-Loop Brain Tumor MRI Classification</b>
+			<span class="tldr">A verification-first pipeline around DSCBAM-Net: screen the upload, classify, explain with Grad-CAM, then withhold the report until a clinician signs off.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma</span>
+			<span class="venue"><i>SoftwareX 2026</i></span>
+			<span class="pub_links">
+				<a href="https://www.sciencedirect.com/science/article/pii/S2352711026005546" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/OneHealthPlus" target="_blank" rel="noopener">github</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="software">
+		<video data-start="1.733" class="pub_thumb" muted loop playsinline preload="none"
+		       poster="assets/posters/gorent_poster.jpg"
+		       aria-label="GoRent teaser: the three-tier architecture, the scoring weights and risk bands, and the chat interface">
+			<source src="assets/videos/gorent.mp4" type="video/mp4">
+			<img class="pub_thumb" src="assets/posters/gorent_poster.jpg" alt="GoRent teaser figure">
+		</video>
+		<div class="pub_text">
+			<b>GoRent: Open-Source Software for Transparent Rule-Based Rental Risk Assessment and Intervention Support</b>
+			<span class="tldr">Rental payment risk is summarised deterministically from observable indicators and explained through a rule-based conversational interface rather than an opaque model.</span>
+			<span class="authors">Sumaiya Rahim Suma, <u>Abdullah Al Shafi</u></span>
+			<span class="venue"><i>SoftwareX 2026</i></span>
+			<span class="pub_links">
+				<a href="https://www.sciencedirect.com/science/article/pii/S2352711026002876" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/suma-iya/GoRent" target="_blank" rel="noopener">github</a>
+			</span>
+		</div>
+	</li>
+
+	</ul>
+	<p class="empty" hidden>No publications under this topic yet.</p>
+	</section>
+
+	<section id="preprints">
+	<p class="eyebrow">03 &middot; Preprints</p>
+	<h2>Preprints</h2>
+	<p class="legend">&ast; equal contribution</p>
+
+	<ul class="pub_list">
+
+	<li data-topic="benchmarks restoration">
 		<video data-start="2.6" class="pub_thumb" muted loop playsinline preload="none"
 		       poster="assets/posters/iphoneblur_poster.jpg"
 		       aria-label="iPhoneBlur teaser: a blurred frame wiping across to its sharp reference">
@@ -257,18 +305,56 @@
 			<img class="pub_thumb" src="assets/posters/iphoneblur_poster.jpg" alt="iPhoneBlur benchmark teaser figure">
 		</video>
 		<div class="pub_text">
-			<b>iPhoneBlur: A Difficulty-Stratified Benchmark for Consumer Device Motion Deblurring</b><br>
-			<u>Abdullah Al Shafi</u>, Kazi Saeed Alam<br>
-			<i>arXiv 2026</i><br>
-
-			<a href="https://arxiv.org/abs/2605.05990" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/iPhoneBlur" target="_blank">github</a>
-			| <a href="https://www.kaggle.com/datasets/shafi09/iphoneblur" target="_blank">dataset</a>
-			| <a href="https://huggingface.co/Shafi99/iPhoneBlur_Finetune_Models" target="_blank">models</a>
+			<b>iPhoneBlur: A Difficulty-Stratified Benchmark for Consumer Device Motion Deblurring</b>
+			<span class="tldr">7,400 pairs from iPhone 17 Pro video, split into Easy, Medium and Hard tiers, expose a 7 to 9 dB drop that aggregate scores hide.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Kazi Saeed Alam</span>
+			<span class="venue"><i>arXiv 2026</i></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2605.05990" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/iPhoneBlur" target="_blank" rel="noopener">github</a>
+				<a href="https://www.kaggle.com/datasets/shafi09/iphoneblur" target="_blank" rel="noopener">dataset</a>
+				<a href="https://huggingface.co/Shafi99/iPhoneBlur_Finetune_Models" target="_blank" rel="noopener">models</a>
+				<a href="https://huggingface.co/spaces/Shafi99/Deblur" target="_blank" rel="noopener">demo</a>
+				<a class="cite" href="assets/2026_iphoneblur.txt">cite</a>
+			</span>
 		</div>
 	</li>
 
-	<li>
+	<li data-topic="benchmarks restoration">
+		<img class="pub_thumb pub_still" src="assets/posters/highfps_poster.jpg" width="1600" height="900" loading="lazy"
+		     tabindex="0" role="button"
+		     alt="Frame-timing audit, Figure 2: effective capture rate per clip, the sample-duration histogram and the held-interval pattern of affected clips">
+		<div class="pub_text">
+			<b>Revisiting Ground-Truth Synthesis from High-Speed Video: Exact Validity Conditions and an Audited Consumer Capture Corpus</b>
+			<span class="tldr">Frame-averaged blur labels are unbiased only for odd windows of equal sample durations, and 19 of 51 nominal 240&nbsp;fps phone clips were in fact captured near 176&nbsp;fps.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Sumaiya Rahim Suma</span>
+			<span class="venue"><i>arXiv 2026</i></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2610.05298" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/Highfps_GT_Synthesis" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_iphone_highfps.txt">cite</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="restoration">
+		<img class="pub_thumb pub_still" src="assets/posters/scc_poster.jpg" width="1600" height="900" loading="lazy"
+		     tabindex="0" role="button"
+		     alt="Severity-Channel Conditioning, Figure 1: the four injection levels compared, input, feature, output and objective">
+		<div class="pub_text">
+			<b>Severity-Channel Conditioning: An Injection-Level Study for Consumer-Device Deblurring</b>
+			<span class="tldr">Of four places to give a deblurring network a severity signal, only input concatenation improved on the domain-adapted baseline, from 31.23 to 31.30 dB in an oracle diagnostic.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>, Kazi Saeed Alam, Sumaiya Rahim Suma, Sk Imran Hossain</span>
+			<span class="venue"><i>arXiv 2026</i> <span class="status">Under review, IEEE TIP</span></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2610.24599" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/Severity-Channel-Conditioning" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_scc.txt">cite</a>
+			</span>
+		</div>
+	</li>
+
+	<li data-topic="medical">
 		<video data-start="4.9" class="pub_thumb" muted loop playsinline preload="none"
 		       poster="assets/posters/btinet_poster.jpg"
 		       aria-label="BTI-Net teaser: the architecture walk, the ablation and multi-task benchmark tables, and qualitative segmentation across three modalities">
@@ -276,49 +362,49 @@
 			<img class="pub_thumb" src="assets/posters/btinet_poster.jpg" alt="BTI-Net architecture figure">
 		</video>
 		<div class="pub_text">
-			<b>BTI-Net: Bidirectional Decoder-Level Task Interaction via Uncertainty-Aware Gating for Multi-Task Medical Image Analysis</b><br>
-			<u>Abdullah Al Shafi</u>&ast;, Md Kawsar Mahmud Khan Zunayed&ast;, Safin Ahmmed, Sk Imran Hossain, Engelbert Mephu Nguifo<br>
-			<i>arXiv 2026</i><br>
-
-			<a href="https://arxiv.org/abs/2606.29102" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/BTI-Net_MTL" target="_blank">github</a>
+			<b>BTI-Net: Bidirectional Decoder-Level Task Interaction with Supervised Reliability Gating for Multi-Task Medical Image Analysis</b>
+			<span class="tldr">A supervised gate sets, for each task, decoder level and image, how much cross-task exchange to keep, improving segmentation and classification across ultrasound, dermoscopy and brain MRI.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>&ast;, Md Kawsar Mahmud Khan Zunayed&ast;, Safin Ahmmed, Sk Imran Hossain, Engelbert Mephu Nguifo</span>
+			<span class="venue"><i>arXiv 2026</i></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2606.29102" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/BTI-Net_MTL" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_btinet.txt">cite</a>
+			</span>
 		</div>
 	</li>
 
-	<li>
+	<li data-topic="medical">
 		<video data-start="5.3" class="pub_thumb" muted loop playsinline preload="none"
 		       poster="assets/posters/mlbdi_poster.jpg"
-		       aria-label="Multi-level decoder interaction teaser: the architecture walk, the benchmark table and qualitative segmentation">
+		       aria-label="Adaptive task interaction teaser: the architecture walk, the benchmark table and qualitative segmentation">
 			<source src="assets/videos/mlbdi.mp4" type="video/mp4">
 			<img class="pub_thumb" src="assets/posters/mlbdi_poster.jpg" alt="Breast ultrasound multi-task teaser figure">
 		</video>
 		<div class="pub_text">
-			<b>Multi-Level Bidirectional Decoder Interaction for Uncertainty-Aware Breast Ultrasound Analysis</b><br>
-			<u>Abdullah Al Shafi</u>, Md Kawsar Mahmud Khan Zunayed, Safin Ahmmed, Sk Imran Hossain, Engelbert Mephu Nguifo<br>
-			<i>arXiv 2026</i><br>
-
-			<a href="https://arxiv.org/abs/2603.01295" target="_blank">paper</a>
-			| <a href="https://github.com/C-loud-Nine/Uncertainty-Aware-Multi-Level-Decoder-Interaction" target="_blank">github</a>
+			<b>Adaptive Bidirectional Task Interaction for Joint Segmentation and Classification of Breast Ultrasound</b>
+			<span class="tldr">Restoring the exchange between segmentation and classification inside the decoder, with a learned blend at each level, reaches 86.40% IoU and 95.00% accuracy on BUSI-WHU.</span>
+			<span class="authors"><u>Abdullah Al Shafi</u>&ast;, Md Kawsar Mahmud Khan Zunayed&ast;, Safin Ahmmed, Sk Imran Hossain, Engelbert Mephu Nguifo</span>
+			<span class="venue"><i>arXiv 2026</i></span>
+			<span class="pub_links">
+				<a href="https://arxiv.org/abs/2603.01295" target="_blank" rel="noopener">paper</a>
+				<a href="https://github.com/C-loud-Nine/Adaptive-Task-Interaction-BUS" target="_blank" rel="noopener">github</a>
+				<a class="cite" href="assets/2026_abti.txt">cite</a>
+			</span>
 		</div>
 	</li>
 
 	</ul>
+	<p class="empty" hidden>No preprints under this topic yet.</p>
+	</section>
 
-	<h2 id="progress">In Progress</h2>
+	<section id="progress">
+	<p class="eyebrow">04 &middot; In Progress</p>
+	<h2>In Progress</h2>
 
 	<!-- one sentence per item, status last. Venues are named only where review
 	     is not double-blind. -->
 	<ul>
-		<li>
-			<b>Severity-Channel Conditioning.</b> Where a restoration network should be told how
-			degraded its input is: at the input, in the features, at the output or in the objective.
-			<i>Under review, IEEE TIP.</i>
-			<a href="https://github.com/C-loud-Nine/Severity-Channel-Conditioning" target="_blank">github</a>
-		</li>
-		<li>
-			<b>Frame timing in high-speed capture.</b> An audit of silent frame-rate drops in
-			240&nbsp;fps phone video, and the bias they leave in blur synthesised from it.
-		</li>
 		<li>
 			<b>Dermoscopic hair inpainting.</b> A benchmark of classical and learned hair removal on
 			16,689 ISIC 2019 pairs, where the ranking of methods changes with hair density.
@@ -342,8 +428,11 @@
 			genetics-conditioned neural ODE that predicts time to conversion.
 		</li>
 	</ul>
+	</section>
 
-	<h2 id="code">Code &amp; Data</h2>
+	<section id="code">
+	<p class="eyebrow">05 &middot; Code &amp; Data</p>
+	<h2>Code &amp; Data</h2>
 
 	<p>
 	Release artifacts for the papers above are linked from each entry. Beyond those:
@@ -353,22 +442,26 @@
 		<li>
 			<b>iPhoneBlur</b>: 7,400 blur&ndash;sharp pairs from iPhone 17 Pro video, stratified into
 			three difficulty tiers validated by a monotonic 2.2&times; rise in optical-flow magnitude.
-			<a href="https://www.kaggle.com/datasets/shafi09/iphoneblur" target="_blank">kaggle</a>
-			| <a href="https://huggingface.co/datasets/Shafi99/iPhoneBlur" target="_blank">hugging face</a>
-			| <a href="https://huggingface.co/Shafi99/iPhoneBlur_Finetune_Models" target="_blank">weights</a>
+			<a href="https://www.kaggle.com/datasets/shafi09/iphoneblur" target="_blank" rel="noopener">kaggle</a>
+			| <a href="https://huggingface.co/datasets/Shafi99/iPhoneBlur" target="_blank" rel="noopener">hugging face</a>
+			| <a href="https://huggingface.co/Shafi99/iPhoneBlur_Finetune_Models" target="_blank" rel="noopener">weights</a>
+			| <a href="https://huggingface.co/spaces/Shafi99/Deblur" target="_blank" rel="noopener">demo</a>
 		</li>
 		<li>
 			<b>VisionRestorePro</b>: classical image restoration on CPU, covering inverse filtering,
 			deconvolution and structural matrix reconstruction.
-			<a href="https://github.com/C-loud-Nine/VisionRestorePro-Classical_Image_Restoration_System-IPCV_Project" target="_blank">github</a>
+			<a href="https://github.com/C-loud-Nine/VisionRestorePro-Classical_Image_Restoration_System-IPCV_Project" target="_blank" rel="noopener">github</a>
 		</li>
 		<li>
 			<b>Tensor Fusion Network</b>: a reimplementation of the EMNLP 2017 multimodal sentiment model.
-			<a href="https://github.com/C-loud-Nine/Tensor-Fusion-Network-for-Multimodal-Sentiment-Analysis_EMNLP-2017_Implementation" target="_blank">github</a>
+			<a href="https://github.com/C-loud-Nine/Tensor-Fusion-Network-for-Multimodal-Sentiment-Analysis_EMNLP-2017_Implementation" target="_blank" rel="noopener">github</a>
 		</li>
 	</ul>
+	</section>
 
-	<h2 id="education">Education</h2>
+	<section id="education">
+	<p class="eyebrow">06 &middot; Education</p>
+	<h2>Education</h2>
 
 	<table>
 
@@ -378,8 +471,11 @@
 	</tr>
 
 	</table>
+	</section>
 
 	<!-- experience: uncomment and fill in. One row per role, newest first.
+	<section id="experience">
+	<p class="eyebrow">NN &middot; Experience</p>
 	<h2>Experience</h2>
 
 	<table>
@@ -390,9 +486,12 @@
 	</tr>
 
 	</table>
+	</section>
 	-->
 
-	<h2 id="achievements">Achievements</h2>
+	<section id="achievements">
+	<p class="eyebrow">07 &middot; Achievements</p>
+	<h2>Achievements</h2>
 
 	<table>
 
@@ -409,8 +508,11 @@
 	-->
 
 	</table>
+	</section>
 
 	<!-- reviewing: uncomment and fill in once you have a venue to list
+	<section id="reviewing">
+	<p class="eyebrow">NN &middot; Reviewing</p>
 	<h2>Reviewing</h2>
 
 	<table>
@@ -421,24 +523,29 @@
 	</tr>
 
 	</table>
+	</section>
 	-->
 
-	<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Paper teaser">
+	</main>
+
+	<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure">
 		<button id="lb_close" type="button" aria-label="Close">&times;</button>
 		<figure>
 			<div class="lb_stage">
 				<video id="lb_video" muted loop playsinline preload="none"></video>
 				<video id="lb_hd" muted loop playsinline preload="none" aria-hidden="true"></video>
+				<img id="lb_img" alt="">
 			</div>
 			<figcaption id="lb_caption"></figcaption>
 		</figure>
 	</div>
 
 	<button id="to_top" type="button" aria-label="Back to top" title="Back to top"><span>&uarr;</span></button>
+	<p id="sr_status" class="sr_only" aria-live="polite"></p>
 
 	<footer>
 		<a href="mailto:abdullah.shafi99@gmail.com" target="_blank" rel="noopener">abdullah.shafi99@gmail.com</a><br>
-		Last updated September 2026.
+		Last updated October 2026.
 	</footer>
 	<script>
 		(function () {
@@ -476,7 +583,9 @@
 		   Window: opens instantly on the frame the thumbnail is showing, plays
 		   the page rendition the browser already has cached, and only then
 		   loads the HD master in the background, fading it in once fully
-		   buffered. No controls: click anywhere or press Escape to close. */
+		   buffered. No controls: click anywhere or press Escape to close.
+		   Entries without a teaser yet show a still figure, which opens in
+		   the same window as an image and never touches the video logic. */
 		(function () {
 			var CONCURRENT = 4;        /* decode budget */
 			var VISIBLE = 0.12;        /* count it as on-screen past this */
@@ -531,6 +640,7 @@
 			var lb = document.getElementById("lightbox");
 			var lbv = document.getElementById("lb_video");
 			var lbh = document.getElementById("lb_hd");
+			var lbi = document.getElementById("lb_img");
 			var lbc = document.getElementById("lb_caption");
 			var lbx = document.getElementById("lb_close");
 			var fig = lb ? lb.querySelector("figure") : null;
@@ -568,6 +678,7 @@
 				opener = v;
 				lbOpen = true;
 
+				lb.classList.remove("is_still");
 				lbc.textContent = v.getAttribute("aria-label") || "";
 				lbh.classList.remove("ready");
 				lbv.poster = snapshot(v);
@@ -626,6 +737,21 @@
 				if (lbx) lbx.focus({ preventScroll: true });
 			}
 
+			/* a still figure: the image the thumbnail already loaded, nothing to play */
+			function openStill(img) {
+				if (!lb || !lbi) return;
+				token++;
+				opener = img;
+				lbOpen = true;
+				lbi.src = img.currentSrc || img.src;
+				lbc.textContent = img.alt || "";
+				lb.classList.add("is_still");
+				lb.hidden = false;
+				document.documentElement.style.overflow = "hidden";
+				apply();
+				if (lbx) lbx.focus({ preventScroll: true });
+			}
+
 			function closeLightbox() {
 				if (!lbOpen) return;
 				token++;
@@ -637,6 +763,8 @@
 					el.load();                         /* release memory */
 				});
 				lbh.classList.remove("ready");
+				if (lbi) lbi.removeAttribute("src");
+				lb.classList.remove("is_still");
 				document.documentElement.style.overflow = "";
 				apply();
 				if (opener) { opener.focus({ preventScroll: true }); opener = null; }
@@ -653,6 +781,13 @@
 				v.addEventListener("click", function () { openLightbox(v); });
 				v.addEventListener("keydown", function (e) {
 					if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(v); }
+				});
+			});
+
+			document.querySelectorAll("img.pub_still").forEach(function (img) {
+				img.addEventListener("click", function () { openStill(img); });
+				img.addEventListener("keydown", function (e) {
+					if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStill(img); }
 				});
 			});
 
@@ -740,6 +875,61 @@
 		})();
 	</script>
 	<script>
+		/* The topic filter and copy-to-clipboard BibTeX. Both progressive:
+		   without scripting every entry is shown and "cite" opens the .bib
+		   text file. */
+		(function () {
+			/* ---------------- topic filter */
+			var chips = document.querySelectorAll(".chip");
+			var cards = document.querySelectorAll(".pub_list > li");
+			function filter(topic) {
+				chips.forEach(function (c) {
+					c.setAttribute("aria-pressed", String(c.dataset.filter === topic));
+				});
+				cards.forEach(function (li) {
+					var t = (li.dataset.topic || "").split(" ");
+					li.hidden = topic !== "all" && t.indexOf(topic) < 0;
+				});
+				document.querySelectorAll(".pub_list").forEach(function (ul) {
+					var note = ul.nextElementSibling;
+					if (note && note.classList.contains("empty")) {
+						note.hidden = !!ul.querySelector("li:not([hidden])");
+					}
+				});
+				/* hidden cards report no intersection, so their teasers stop */
+				dispatchEvent(new Event("scroll"));
+			}
+			chips.forEach(function (c) {
+				c.addEventListener("click", function () { filter(c.dataset.filter); });
+			});
+
+			/* ---------------- cite: copy the BibTeX, fall back to opening it */
+			var status = document.getElementById("sr_status");
+			document.querySelectorAll("a.cite").forEach(function (a) {
+				a.addEventListener("click", function (e) {
+					if (!window.fetch || !navigator.clipboard) return;
+					e.preventDefault();
+					fetch(a.href).then(function (r) {
+						if (!r.ok) throw new Error(r.status);
+						return r.text();
+					}).then(function (bib) {
+						return navigator.clipboard.writeText(bib);
+					}).then(function () {
+						a.textContent = "copied";
+						a.classList.add("done");
+						if (status) status.textContent = "BibTeX copied to the clipboard";
+						setTimeout(function () {
+							a.textContent = "cite";
+							a.classList.remove("done");
+						}, 1600);
+					}).catch(function () {
+						window.open(a.href, "_blank", "noopener");
+					});
+				});
+			});
+		})();
+	</script>
+	<script>
 		/* Back-to-top and reveal-on-scroll. Both are progressive: with
 		   scripting off the page is fully visible and fully usable. */
 		(function () {
@@ -795,7 +985,7 @@
 			   does not stop its video decoding, so a faded card would burn a
 			   decode slot the reader cannot see. */
 			var pending = [];
-			document.querySelectorAll("h2, table tr, ul:not(.pub_list) > li, .bio p")
+			document.querySelectorAll("section > .eyebrow, h2, table tr, ul:not(.pub_list) > li, .bio p")
 				.forEach(function (el) {
 					if (el.getBoundingClientRect().top > window.innerHeight) {
 						el.classList.add("reveal");

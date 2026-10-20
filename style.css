@@ -1,59 +1,90 @@
 /* ------------------------------------------------------------------
    Abdullah Al Shafi, academic homepage
-   Palette: warm paper, deep ink, one blue accent, one warm accent kept
-   for honours (the oral badge). Every foreground/background pair below
-   was checked for WCAG AA contrast in both themes.
+   Palette: cool paper, deep slate ink, one deep indigo accent, one warm accent
+   kept for honours (the oral badge, an accepted venue). The violet "gap"
+   colour only ever appears inside the signature gradient, which is the
+   motif shared with the DASH project page (blue, violet, orange for the
+   conditional branch, the guidance gap and the unconditional branch).
+   Every text/background pair was checked for WCAG AA in both themes.
    ------------------------------------------------------------------ */
 
-:root {
-	--bg: #fbfaf7;
-	--surface: #ffffff;
-	--ink: #1c1f24;
-	--muted: #5b6370;
-	--line: #e6e2d9;
-	--accent: #1d5c88;
-	--accent-soft: #e7eff6;
-	--honour: #a8461f;
-	--honour-soft: #f7e9e2;
-	--shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 6px 18px rgba(20, 24, 31, 0.06);
-	--shadow-lift: 0 2px 4px rgba(20, 24, 31, 0.05), 0 14px 32px rgba(20, 24, 31, 0.10);
+/* local fallbacks sized to the web fonts' measured widths, one face per
+   weight, so the swap to Source Serif 4 and Inter does not rewrap text
+   (the technique the DASH page uses) */
+@font-face { font-family: "Source Serif Fallback"; src: local("Georgia"); font-weight: 400; size-adjust: 100.3%; }
+@font-face { font-family: "Source Serif Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600 700; size-adjust: 87.6%; }
+@font-face { font-family: "Source Serif Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; size-adjust: 91.6%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"); font-weight: 400; size-adjust: 106.5%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 600 700; size-adjust: 101.2%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; }
 
-	--serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-	--sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+:root {
+	--bg: #f2f4f9;
+	--surface: #ffffff;
+	--ink: #0b1220;
+	--muted: #3b4558;
+	--line: #dce1eb;
+	--line-2: #bfc8d8;
+	--accent: #1e3caf;
+	--accent-soft: #e2e8fb;
+	--on-accent: #ffffff;
+	--honour: #983f12;
+	--honour-soft: #fae7d8;
+	--gap: #5a3db3;
+	--glow-a: rgba(30, 60, 175, 0.13);
+	--glow-b: rgba(90, 61, 179, 0.10);
+	--glow-c: rgba(201, 106, 30, 0.08);
+	--shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(11, 18, 32, 0.14);
+	--shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px -14px rgba(30, 60, 175, 0.24);
+	--sig: linear-gradient(90deg, var(--accent), var(--gap), var(--honour));
+
+	--serif: "Source Serif 4", "Source Serif Fallback", Georgia, "Times New Roman", serif;
+	--sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
 	--measure: 880px;
-	--radius: 12px;
+	--radius: 14px;
 	color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-	--bg: #111418;
-	--surface: #171b21;
-	--ink: #e6e8eb;
-	--muted: #9ba3ad;
-	--line: #272d35;
-	--accent: #7db4de;
-	--accent-soft: #1b2a37;
-	--honour: #e6946b;
-	--honour-soft: #33231b;
-	--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
-	--shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.35);
+	--bg: #0b0d12;
+	--surface: #12161e;
+	--ink: #e8ebf1;
+	--muted: #9aa4b4;
+	--line: #212735;
+	--line-2: #323a4b;
+	--accent: #8fb1ff;
+	--accent-soft: #17213a;
+	--on-accent: #0b0d12;
+	--honour: #f0a26f;
+	--honour-soft: #2d2017;
+	--gap: #a48bf0;
+	--glow-a: rgba(85, 132, 224, 0.16);
+	--glow-b: rgba(148, 120, 224, 0.12);
+	--glow-c: rgba(210, 122, 53, 0.07);
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+	--shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 44px -14px rgba(143, 177, 255, 0.18);
 	color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-		--bg: #111418;
-		--surface: #171b21;
-		--ink: #e6e8eb;
-		--muted: #9ba3ad;
-		--line: #272d35;
-		--accent: #7db4de;
-		--accent-soft: #1b2a37;
-		--honour: #e6946b;
-		--honour-soft: #33231b;
-		--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
-		--shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.35);
+		--bg: #0b0d12;
+		--surface: #12161e;
+		--ink: #e8ebf1;
+		--muted: #9aa4b4;
+		--line: #212735;
+		--line-2: #323a4b;
+		--accent: #8fb1ff;
+		--accent-soft: #17213a;
+		--on-accent: #0b0d12;
+		--honour: #f0a26f;
+		--honour-soft: #2d2017;
+		--gap: #a48bf0;
+		--glow-a: rgba(85, 132, 224, 0.16);
+		--glow-b: rgba(148, 120, 224, 0.12);
+		--glow-c: rgba(210, 122, 53, 0.07);
+		--shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+		--shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 44px -14px rgba(143, 177, 255, 0.18);
 		color-scheme: dark;
 	}
 }
@@ -68,7 +99,14 @@ body {
 	margin: 0 auto;
 	max-width: var(--measure);
 	padding: 0 24px 48px;
-	background: var(--bg);
+	/* a faint wash of the three motif colours behind the header; the
+	   body background paints the whole canvas, so it spans the window */
+	background:
+		radial-gradient(760px 420px at 18% -120px, var(--glow-a), transparent 70%),
+		radial-gradient(640px 380px at 62% -140px, var(--glow-b), transparent 70%),
+		radial-gradient(560px 340px at 95% -100px, var(--glow-c), transparent 70%),
+		var(--bg);
+	background-repeat: no-repeat;
 	color: var(--ink);
 	font-family: var(--sans);
 	font-size: 16.5px;
@@ -88,13 +126,25 @@ a {
 	transition: background-size 0.25s ease, color 0.2s ease;
 }
 a:hover, a:focus-visible { background-size: 100% 1px; }
-a:focus-visible, button:focus-visible {
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 	border-radius: 3px;
 }
 
 ::selection { background: var(--accent-soft); }
+
+.sr_only {
+	position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+	overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+	position: absolute; left: 12px; top: -60px; z-index: 200;
+	padding: 8px 14px; border-radius: 8px;
+	background: var(--ink); color: var(--bg); font-weight: 600;
+}
+.skip:focus { top: 10px; }
 
 /* ------------------------------------------------------------ header */
 
@@ -103,7 +153,7 @@ a:focus-visible, button:focus-visible {
 	grid-template-columns: 168px 1fr;
 	gap: 36px;
 	align-items: center;
-	padding: 48px 0 8px;
+	padding: 40px 0 8px;
 }
 
 #profile_pic {
@@ -111,16 +161,41 @@ a:focus-visible, button:focus-visible {
 	height: 168px;
 	border-radius: 50%;
 	object-fit: cover;
-	box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line), var(--shadow);
+	/* the motif gradient as a thin ring, separated from the photo by a gap */
+	padding: 6px;
+	background: linear-gradient(135deg, var(--accent), var(--gap) 55%, var(--honour));
+	box-shadow: inset 0 0 0 3px var(--bg), var(--shadow);
+}
+
+/* small uppercase line above a title, as on the DASH page */
+.eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+	color: var(--accent);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+.eyebrow::before {
+	content: "";
+	flex: none;
+	width: 22px;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--sig);
 }
 
 h1 {
 	margin: 0;
 	font-family: var(--serif);
 	font-weight: 600;
-	font-size: 2.45rem;
+	font-size: 2.6rem;
 	line-height: 1.1;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.015em;
 }
 
 .tagline {
@@ -130,7 +205,7 @@ h1 {
 }
 
 .links { display: flex; flex-direction: column; gap: 2px; font-size: 0.93rem; }
-.links_row { color: var(--line); }
+.links_row { color: var(--line-2); }
 .links_row a { color: var(--accent); }
 
 #theme_toggle {
@@ -149,16 +224,19 @@ h1 {
 }
 #theme_toggle:hover { transform: rotate(20deg); border-color: var(--accent); }
 
-.bio { margin-top: 18px; }
+.bio { margin-top: 20px; font-family: var(--serif); font-size: 1.08rem; line-height: 1.68; }
 .bio p { margin: 0 0 14px; }
 
-/* ------------------------------------------------------------ headings */
+/* ------------------------------------------------------------ sections */
+
+section { padding-top: 44px; }
 
 h2 {
-	margin: 44px 0 18px;
+	margin: 0 0 18px;
 	font-family: var(--serif);
 	font-weight: 600;
-	font-size: 1.55rem;
+	font-size: 1.6rem;
+	line-height: 1.2;
 	letter-spacing: -0.005em;
 	display: flex;
 	align-items: center;
@@ -168,10 +246,11 @@ h2::after {
 	content: "";
 	flex: 1;
 	height: 1px;
-	background: var(--line);
+	background: linear-gradient(90deg, var(--accent), var(--gap) 30%, var(--honour) 55%, var(--line) 80%);
+	opacity: 0.55;
 }
 
-.legend { color: var(--muted); font-size: 0.88rem; margin: -8px 0 14px; }
+.legend { color: var(--muted); font-size: 0.85rem; margin: -8px 0 14px; }
 
 /* ------------------------------------------------------------ tables (news, education, awards) */
 
@@ -189,6 +268,26 @@ th {
 	padding-top: 11px;
 }
 
+/* ------------------------------------------------------------ topic filter */
+
+.chips { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+.js .chips { display: flex; }
+.chips_label { margin-right: 2px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.chip {
+	min-height: 32px;
+	padding: 4px 13px;
+	border: 1px solid var(--line-2);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--ink);
+	font: 600 0.8rem/1.2 var(--sans);
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.empty { color: var(--muted); font-style: italic; }
+
 /* ------------------------------------------------------------ publication cards */
 
 .pub_list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
@@ -205,19 +304,16 @@ th {
 	box-shadow: var(--shadow);
 	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
+.pub_list > li[hidden] { display: none; }
 .pub_list > li:hover {
 	transform: translateY(-2px);
 	box-shadow: var(--shadow-lift);
 	border-color: var(--accent);
 }
 
-.pub_thumb:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-}
-
 .pub_thumb {
 	width: 100%;
+	height: auto;
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	display: block;
@@ -227,23 +323,29 @@ th {
 }
 
 .pub_text { font-size: 0.95rem; line-height: 1.55; }
+.pub_text > span { display: block; }
 .pub_text b {
 	display: block;
 	margin-bottom: 4px;
 	font-family: var(--serif);
-	font-size: 1.06rem;
+	font-size: 1.08rem;
 	line-height: 1.35;
 	font-weight: 600;
 	color: var(--ink);
 }
-/* the title is already a block, so the <br> after it would add a blank line */
-.pub_text b + br { display: none; }
+.tldr {
+	margin-bottom: 6px;
+	font-family: var(--serif);
+	font-style: italic;
+	color: var(--muted);
+	line-height: 1.5;
+}
 .pub_text u { text-decoration: none; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--accent); }
 
-/* venue as a pill: the <i> directly inside each entry */
-.pub_text > i {
+/* venue as a pill; an accepted venue or an oral in the honour colour */
+.venue { margin: 8px 0 2px; }
+.venue i, .oral-badge {
 	display: inline-block;
-	margin: 8px 0 6px;
 	padding: 1px 10px;
 	border-radius: 999px;
 	background: var(--accent-soft);
@@ -253,19 +355,26 @@ th {
 	font-size: 0.8rem;
 	letter-spacing: 0.02em;
 }
+.venue i.hon, .oral-badge { background: var(--honour-soft); color: var(--honour); }
+.oral-badge { margin-left: 4px; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.status { display: inline; margin-left: 6px; color: var(--muted); font-size: 0.82rem; }
 
-.oral-badge {
-	display: inline-block;
-	margin-left: 6px;
-	padding: 1px 10px;
+.pub_text > .pub_links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pub_links a {
+	padding: 2px 11px;
+	border: 1px solid var(--line-2);
 	border-radius: 999px;
-	background: var(--honour-soft);
-	color: var(--honour);
-	font-weight: 700;
-	font-size: 0.78rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	background: none;
+	color: var(--ink);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.5;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
+.pub_links a:hover, .pub_links a:focus-visible { border-color: var(--accent); color: var(--accent); background-color: var(--accent-soft); }
+.pub_links a.proj { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pub_links a.proj:hover, .pub_links a.proj:focus-visible { filter: brightness(1.08); color: var(--on-accent); }
+.pub_links a.done { border-color: var(--accent); color: var(--accent); }
 
 /* ------------------------------------------------------------ plain lists */
 
@@ -369,7 +478,8 @@ footer {
 }
 
 /* two stacked videos: the cached page cut plays at once, the HD master
-   fades in over it only when fully buffered */
+   fades in over it only when fully buffered. A still figure uses the
+   image instead and the videos stay empty. */
 .lb_stage {
 	position: relative;
 	width: 100%;
@@ -380,7 +490,7 @@ footer {
 	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
 	cursor: zoom-out;
 }
-#lb_video, #lb_hd {
+#lb_video, #lb_hd, #lb_img {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -390,6 +500,9 @@ footer {
 }
 #lb_hd { opacity: 0; transition: opacity 0.35s ease; }
 #lb_hd.ready { opacity: 1; }
+#lb_img { display: none; background: #fbfaf7; }
+.is_still #lb_img { display: block; }
+.is_still #lb_video, .is_still #lb_hd { display: none; }
 #lightbox { cursor: zoom-out; }
 
 #lb_caption {
@@ -421,11 +534,6 @@ footer {
 @keyframes lb_rise { from { opacity: 0; transform: translateY(12px) scale(0.98) }
                      to   { opacity: 1; transform: none } }
 
-@media (max-width: 560px) {
-	#lightbox { padding: 14px; }
-	#lb_close { top: 10px; right: 12px; }
-}
-
 /* ------------------------------------------------------------ reveal on scroll
    Only elements the script tags get hidden, so the page is fully visible
    with JavaScript off. */
@@ -441,7 +549,7 @@ footer {
 	#to_top, #to_top:active { transform: none; }
 	#to_top:hover span { transform: none; }
 	#lightbox, #lightbox figure { animation: none; }
-	#lb_close:hover { transform: none; }
+	#lb_close:hover, #theme_toggle:hover { transform: none; }
 }
 
 /* ------------------------------------------------------------ small screens */
@@ -451,21 +559,23 @@ footer {
 }
 
 @media (max-width: 720px) {
-	.pub_list > li { grid-template-columns: 200px 1fr; gap: 16px; }
+	.pub_list > li { grid-template-columns: 1fr; gap: 14px; }
 }
 
 @media (max-width: 560px) {
-	body { padding: 0 18px 40px; font-size: 16px; }
-	.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-top: 32px; }
+	body { padding: 0 16px 40px; font-size: 16px; }
+	.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-top: 28px; }
 	#profile_pic { width: 132px; height: 132px; }
-	h1 { font-size: 2rem; }
+	h1 { font-size: 2.05rem; }
 	.links { align-items: center; }
-	.pub_list > li { grid-template-columns: 1fr; }
+	.bio { font-size: 1.04rem; }
 	th { width: 84px; }
+	#lightbox { padding: 14px; }
+	#lb_close { top: 10px; right: 12px; }
 }
 
 @media print {
-	#theme_toggle, #to_top { display: none; }
+	.chips, #theme_toggle, #to_top, .skip { display: none; }
 	.reveal { opacity: 1; transform: none; }
 	.pub_list > li { box-shadow: none; break-inside: avoid; }
 }
