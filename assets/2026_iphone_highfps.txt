@@ -1,8 +1,0 @@
-@misc{shafi2026highfps,
-  title         = {Revisiting Ground-Truth Synthesis from High-Speed Video: Exact Validity Conditions and an Audited Consumer Capture Corpus},
-  author        = {Shafi, Abdullah Al and Suma, Sumaiya Rahim},
-  year          = {2026},
-  eprint        = {2610.05298},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
-}

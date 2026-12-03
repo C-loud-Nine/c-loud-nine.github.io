@@ -1,8 +1,0 @@
-@misc{shafi2026gamp,
-  title         = {Closing the Null Space: Guidance-Aware Quantization for Classifier-Free Diffusion},
-  author        = {Shafi, Abdullah Al and Suma, Sumaiya Rahim},
-  year          = {2026},
-  eprint        = {2607.08241},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
-}
