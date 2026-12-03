@@ -1,0 +1,8 @@
+@misc{shafi2026btinet,
+  title         = {{BTI-Net}: Bidirectional Decoder-Level Task Interaction with Supervised Reliability Gating for Multi-Task Medical Image Analysis},
+  author        = {Shafi, Abdullah Al and Zunayed, Md Kawsar Mahmud Khan and Ahmmed, Safin and Hossain, Sk Imran and Mephu Nguifo, Engelbert},
+  year          = {2026},
+  eprint        = {2606.29102},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}

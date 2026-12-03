@@ -1,0 +1,8 @@
+@misc{shafi2026iphoneblur,
+  title         = {{iPhoneBlur}: A Difficulty-Stratified Benchmark for Consumer Device Motion Deblurring},
+  author        = {Shafi, Abdullah Al and Alam, Kazi Saeed},
+  year          = {2026},
+  eprint        = {2605.05990},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}

@@ -1,0 +1,8 @@
+@misc{shafi2026abti,
+  title         = {Adaptive Bidirectional Task Interaction for Joint Segmentation and Classification of Breast Ultrasound},
+  author        = {Shafi, Abdullah Al and Zunayed, Md Kawsar Mahmud Khan and Ahmmed, Safin and Hossain, Sk Imran and Mephu Nguifo, Engelbert},
+  year          = {2026},
+  eprint        = {2603.01295},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
